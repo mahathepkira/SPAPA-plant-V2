@@ -50,56 +50,130 @@ nextflow run -profile gb main.nf --vcfgzFile /mnt/data/home/nf_tester1/test-GWAS
 ```
 #### BOTH
 ```bash
-nextflow run -profile gb main.nf --vcfgzFile data/inputonebase.vcf.gz --traitsFile /nbt_main/share/pachyderm/gwasrice/datauserupload/sampleinonebase/inputtrat2.txt \
-     --QCTools BCFTools \
-     --method MLM \
-     --PruneLDTools PLINK \
-     --analyze BOTH \
-     --PopGenTools phylo,admixture,ipcaps \
-     --output result
+nextflow run -profile gb main.nf --vcfgzFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_chr9.vcf.gz \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --PruneLDTools PLINK \
+                                 --analyze BOTH \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --method CMLM \
+                                 --window 50 \
+                                 --slide 10 \
+                                 --ld 0.2 \
+                                 --PhyloMethod DM \
+                                 --PopGenTools admixture,phylo,faststructure,ipcaps \
+                                 --output result_ARDA400Chr9_PopGen_blast_disease \
 ```
 ### สำหรับ input hmp file
 #### GWAS
 ```bash
-nextflow run -profile gb main.nf --hmpFile data/inputonebase.hmp.txt --traitsFile /nbt_main/share/pachyderm/gwasrice/datauserupload/sampleinonebase/inputtrat2.txt \
-     --QCTools BCFTools \
-     --method MLM \
-     --analyze GWAS \
-     --output result
+nextflow run -profile gb main.nf --hmpFile /mnt/data/home/nf_tester1/test-Nextflow/data/GWAS300_chr12.random300.snp.hmp.txt  \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/GWAS300_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --analyze GWAS \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --method Blink \
+                                 --output result_GWAS300_GWAS_Blink_blast_disease \
 ```
 #### PopGen
 ```bash
-nextflow run -profile gb main.nf --hmpFile data/inputonebase.hmp.txt --traitsFile /nbt_main/share/pachyderm/gwasrice/datauserupload/sampleinonebase/inputtrat2.txt \
-     --QCTools BCFTools \
-     --method MLM \
-     --PruneLDTools PLINK \
-     --analyze PopGen \
-     --PopGenTools phylo,faststructure,ipcaps \
-     --output result
+nextflow run -profile gb main.nf --hmpFile /mnt/data/home/nf_tester1/test-Nextflow/data/GWAS300_chr12.random300.snp.hmp.txt \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/GWAS300_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --PruneLDTools PLINK \
+                                 --analyze PopGen \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --window 50 \
+                                 --slide 10 \
+                                 --ld 0.2 \
+                                 --PhyloMethod DM \
+                                 --PopGenTools  admixture,phylo,faststructure,ipcaps  \
+                                 --output result_GWAS300_PhyloML_blast_disease \
 ```
 #### BOTH
 ```bash
-nextflow run -profile gb main.nf --hmpFile data/inputonebase.hmp.txt --traitsFile /nbt_main/share/pachyderm/gwasrice/datauserupload/sampleinonebase/inputtrat2.txt \
-     --QCTools BCFTools \
-     --method MLM \
-     --PruneLDTools PLINK \
-     --analyze BOTH \
-     --PopGenTools phylo,admixture,ipcaps \
-     --output result
+nextflow run -profile gb main.nf --hmpFile /mnt/data/home/nf_tester1/test-Nextflow/data/GWAS300_chr12.random300.snp.hmp.txt  \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/GWAS300_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --PruneLDTools PLINK \
+                                 --analyze PopGen \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --method CMLM \
+                                 --window 50 \
+                                 --slide 10 \
+                                 --ld 0.2 \
+                                 --PhyloMethod DM \
+                                 --PopGenTools admixture,phylo,faststructure,ipcaps \
+                                 --output result_GWAS300_PopGen_blast_disease \
 ```
+### สำหรับ input hmp file
+#### GWAS
+```bash
+nextflow run -profile gb main.nf --bedbimfamFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_chr9  \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/GWAS300_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --analyze GWAS \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --method Blink \
+                                 --output result_ARDA400chr9_GWAS_Blink_blast_disease \
+```
+#### PopGen
+```bash
+nextflow run -profile gb main.nf --bedbimfamFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_chr9\
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/GWAS300_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --PruneLDTools PLINK \
+                                 --analyze PopGen \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --window 50 \
+                                 --slide 10 \
+                                 --ld 0.2 \
+                                 --PhyloMethod DM \
+                                 --PopGenTools  admixture,phylo,faststructure,ipcaps  \
+                                 --output result_ARDA400Chr9_PhyloML_blast_disease \
+```
+#### BOTH
+```bash
+nextflow run -profile mnt /mnt/data/spapa-plant-main_V2/main.nf --bedbimfamFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_chr9  \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/GWAS300_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --PruneLDTools PLINK \
+                                 --analyze PopGen \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --method CMLM \
+                                 --window 50 \
+                                 --slide 10 \
+                                 --ld 0.2 \
+                                 --PhyloMethod DM \
+                                 --PopGenTools admixture,phylo,faststructure,ipcaps \
+                                 --output result_ARDA400Chr9_PopGen_blast_disease \
+```								 
 ### Options
-- `--vcfgzFile` = ไฟล์ input vcf (จำเป็น:กรณี input เป็น vcf)
-- `--hmpFile` = ไฟล์ input hmp (จำเป็น:กรณี input เป็น hmp)
-- `--traitsFile` = ไฟล์ traits สำหรับการทำ GWAS และ PopGen (จำเป็น)
-- `--QCTools` = เครื่องมือในการทำ QC ข้อมูล (PLINK หรือ BCFTools|ค่าเริ่มต้น:PLINK)
-- `--homozygous` = การ filetr homozygous (homozygous,null|ค่าเริ่มต้น:null)
-- `--maf` = ค่าในการกรอง Minor Allele Frequency (ค่าเริ่มต้น:0.05)
-- `--geno` =  ค่าในการกรอง Genotypeing rate (missing rate) (ค่าเริ่มต้น:0.02)
-- `--method` = model ในการทำ GWAS (CMLM, MLM, GLM, MLMM, FarmCPU, FASTLMM|ค่าเริ่มต้น:CMLM)   
-- `--PruneLDTools` = เครื่องมือในการทำ Prune LD ข้อมูล (PLINK หรือ BCFTools|ค่าเริ่มต้น:PLINK)
-- `--analyze` = เลือกการวิเคราะห์ (GWAS, PopGen, BOTH|ค่าเริ่มต้น:GWAS)
-- `--PopGenTools` = เลือกการวิเคราะห์ PopGen (phylo, admixture, ipcaps, faststructure|ค่าเริ่มต้น:admixture)
-- `--output` = โฟลเดอร์หรือไฟล์ output (จำเป็น)
+-  `--vcfgzFile` = ไฟล์ input vcf (จำเป็น:กรณี input เป็น vcf)
+-  `--hmpFile` = ไฟล์ input hmp (จำเป็น:กรณี input เป็น hmp)
+-   `--bedbimfamFile` = ไฟล์ input bedbimfam (จำเป็น:กรณี input เป็น bedbimfam)
+ `--traitsFile` = ไฟล์ traits สำหรับการทำ GWAS และ PopGen (จำเป็น)
+ `--QCTools` = เครื่องมือในการทำ QC ข้อมูล (PLINK หรือ BCFTools|ค่าเริ่มต้น:PLINK)
+ `--homozygous` = การ filetr homozygous (homozygous,null|ค่าเริ่มต้น:null)
+ `--maf` = ค่าในการกรอง Minor Allele Frequency (ค่าเริ่มต้น:0.05)
+ `--geno` = ค่าในการกรอง Genotypeing rate (missing rate) (ค่าเริ่มต้น:0.02)
+ `--method` = model ในการทำ GWAS (CMLM, MLM, GLM, MLMM, FarmCPU, FASTLMM, Blink |ค่าเริ่มต้น:CMLM)
+ `--PruneLDTools` = เครื่องมือในการทำ Prune LD ข้อมูล (PLINK หรือ BCFTools|ค่าเริ่มต้น:PLINK)
+ `--window` = ขนาดหน้าต่างทำ PruneLD (ค่าเริ่มต้น:50)
+ `--slide` = ระยะเลื่อนหน้าต่าง (ค่าเริ่มต้น:10)
+ `--ld` = ค่า LD threshold (ค่าเริ่มต้น:0.2)
+ `--PhyloMethod` = วิธีสร้าง Tree (DM (Distance Matrix), ML (Maximum Likelihood) | ค่าเริ่มต้น : DM)
+ `--analyze` = เลือกการวิเคราะห์ (GWAS, PopGen, BOTH|ค่าเริ่มต้น:GWAS)
+ `--PopGenTools` = เลือกการวิเคราะห์ PopGen (phylo, admixture, ipcaps, faststructure|ค่าเริ่มต้น:admixture)
+ `--output` = โฟลเดอร์หรือไฟล์ output (จำเป็น)
+
 ## 3. การเตรียมเครื่องมือและข้อมูลสำหรับ Nextflow-GWAS-PopGen
 ### เครื่องมือ
 Nextflow: version 19
