@@ -23,21 +23,30 @@
 ### สำหรับ input vcf file
 #### GWAS
 ```bash
-nextflow run -profile gb main.nf --vcfgzFile data/inputonebase.vcf.gz --traitsFile /nbt_main/share/pachyderm/gwasrice/datauserupload/sampleinonebase/inputtrat2.txt \
-     --QCTools BCFTools \
-     --method MLM \
-     --analyze GWAS \
-     --output result
+nextflow run -profile gb main.nf --vcfgzFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_chr9.vcf.gz \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --analyze GWAS \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --method Blink \
+                                 --output result_ARDA400chr9_GWAS_Blink_blast_disease 
 ```
 #### PopGen
 ```bash
-nextflow run -profile gb main.nf --vcfgzFile data/inputonebase.vcf.gz --traitsFile /nbt_main/share/pachyderm/gwasrice/datauserupload/sampleinonebase/inputtrat2.txt \
-     --QCTools BCFTools \
-     --method MLM \
-     --PruneLDTools PLINK \
-     --analyze PopGen \
-     --PopGenTools phylo,faststructure,ipcaps \
-     --output result
+nextflow run -profile gb main.nf --vcfgzFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_chr9.vcf.gz \
+                                 --traitsFile /mnt/data/home/nf_tester1/test-GWAS-PopGen/data/ARDA400_phenotype_withGroupLabel.txt \
+                                 --QCTools PLINK \
+                                 --PruneLDTools PLINK \
+                                 --analyze PopGen \
+                                 --geno 0.1 \
+                                 --maf 0.05 \
+                                 --window 50 \
+                                 --slide 10 \
+                                 --ld 0.2 \
+                                 --PhyloMethod DM \
+                                 --PopGenTools  admixture,phylo,faststructure,ipcaps  \
+                                 --output result_ARDA400Chr9_PhyloML_blast_disease 
 ```
 #### BOTH
 ```bash
