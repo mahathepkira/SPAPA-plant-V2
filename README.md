@@ -714,85 +714,182 @@ process VCFstats {
 ```
 ## 5. Output
 ### ภาพรวม Output
+#### GWAS
 ```bash
-GWAS
-└── GWASAnalysis
-     ├── GAPIT.GLM.length.Df.tValue.StdErr.csv
-     ├── GAPIT.GLM.length.GWAS.Results.csv
-     ├── GAPIT.GLM.length.Log.csv
-     ├── GAPIT.GLM.length.MAF.pdf
-     ├── GAPIT.GLM.length.Manhattan.Plot.Chromosomewise.pdf
-     ├── GAPIT.GLM.length.Manhattan.Plot.Genomewise.pdf
-     ├── GAPIT.GLM.length.Optimum.pdf
-     ├── GAPIT.GLM.length.phenotype_view.pdf
-     ├── GAPIT.GLM.length.PRED.csv
-     ├── GAPIT.GLM.length.QQ-Plot.pdf
-     ├── GAPIT.GLM.length.ROC.csv
-     ├── GAPIT.GLM.length.ROC.pdf
-     ├── GAPIT.GLM.week.Df.tValue.StdErr.csv
-     ├── GAPIT.GLM.week.GWAS.Results.csv
-     ├── GAPIT.GLM.week.Log.pdf
-     ├── GAPIT.GLM.week.MAF.pdf
-     ├── GAPIT.GLM.week.Manhattan.Plot.Chromosomewise.pdf
-     ├── GAPIT.GLM.week.Manhattan.Plot.Genomewise.pdf
-     ├── GAPIT.GLM.week.Optimum.pdf
-     ├── GAPIT.GLM.week.phenotype_view.pdf
-     ├── GAPIT.GLM.week.PRED.csv
-     ├── GAPIT.GLM.week.QQ-Plot.pdf
-     ├── GAPIT.GLM.week.ROC.csv
-     ├── GAPIT.GLM.week.ROC.pdf
-     ├── GAPIT.Heterozygosity.pdf
-     ├── GAPIT.Kin.VanRaden.csv
-     ├── GAPIT.Kin.VanRaden.pdf
-     ├── GAPIT.Marker.Density.pdf
-     ├── GAPIT.Marker.LD.pdf
-     ├── GAPIT.PCA.2D.pdf
-     ├── GAPIT.PCA.3D.pdf
-     ├── GAPIT.PCA.pdf
-     ├── GAPIT.PCA.eigenValue.pdf
-     ├── GAPIT.PCA.eigenvalues.csv             
-     └── GAPIT.PCA.loadings.csv
+results
+├── GWAS_Analysis
+│    └─ GWASAnalysis
+│        ├── GAPIT.CMLM.phenotype.Df.tValue.StdErr.csv
+│        ├── GAPIT.CMLM.phenotype.GWAS.Results.csv
+│        ├── GAPIT.CMLM.phenotype.Log.csv
+│        ├── GAPIT.CMLM.phenotype.MAF.pdf
+│        ├── GAPIT.CMLM.phenotype.Manhattan.Plot.Chromosomewise.pdf
+│        ├── GAPIT.CMLM.phenotype.Manhattan.Plot.Genomewise.pdf
+│        ├── GAPIT.CMLM.phenotype.Optimum.pdf
+│        ├── GAPIT.CMLM.phenotype.phenotype_view.pdf
+│        ├── GAPIT.CMLM.phenotype.PRED.csv
+│        ├── GAPIT.CMLM.phenotype.QQ-Plot.pdf
+│        ├── GAPIT.CMLM.phenotype.ROC.csv
+│        ├── GAPIT.CMLM.phenotype.ROC.pdf
+│        ├── GAPIT.Heterozygosity.pdf
+│        ├── GAPIT.Kin.VanRaden.csv
+│        ├── GAPIT.Kin.VanRaden.pdf
+│        ├── GAPIT.Marker.Density.pdf
+│        ├── GAPIT.Marker.LD.pdf
+│        ├── GAPIT.PCA.2D.pdf
+│        ├── GAPIT.PCA.3D.pdf
+│        ├── GAPIT.PCA.pdf
+│        ├── GAPIT.PCA.eigenValue.pdf
+│        ├── GAPIT.PCA.eigenvalues.csv             
+│        └── GAPIT.PCA.loadings.csv
+├── PCAByPLINK
+│    ├── XXX.clean.eigenval
+│    └── XXX.clean.eigenval
+├── VCFstats_Preprocess  
+│    ├── XXX.TsTv.summary
+│    ├── XXX.freq
+│    ├── XXX.missing 
+│    └── XXX.summary
+└── VCFstats_RawData 
+     ├── XXX.TsTv.summary
+     ├── XXX.freq
+     ├── XXX.missing 
+     └── XXX.summary
 ```
-
+#### PopGen
 ```bash
-VCFstats_GWAS
-├── cucumber_GBS.fixed.vcf.clean.vcf.frq
-├── cucumber_GBS.fixed.vcf.clean.vcf.lmiss
-├── cucumber_GBS.fixed.vcf.clean.vcf.summary
-├── cucumber_GBS.fixed.vcf.clean.vcf.TsTv.summary
-├── cucumber_GBS.fixed.vcf.clean.vcf_allele_frequency.csv
-└── cucumber_GBS.fixed.vcf.clean.vcf_lmiss_count.csv
+results
+├── PopulationsGenetics_Analysis
+│    ├── Admixture
+│    │    ├── XXX.K.cv.errors.csv
+│    │    ├── XXX.clean.final.K.Q 
+│    │    ├── XXX.final.bed 
+│    │    ├── XXX.final.bim            
+│    │    └── XXX.final.fam 
+│    ├── AdmixtureIterX
+│    │    ├── XXX.K.cv.errors.csv
+│    │    ├── XXX.clean.final.K.Q 
+│    │    ├── XXX.final.bed 
+│    │    ├── XXX.final.bim            
+│    │    └── XXX.final.fam 
+│    ├── GatherAdmixtureResults 
+│    │    ├── XXX.K.cv.errors.csv
+│    │    └── XXX.clean.final.K.Q 
+│    ├── SummarizeAdmixture
+│    │    ├── cv.errors.csv
+│    │    └── optimalK.csv
+│    ├── IPCAPs
+│    │    └── cluster_output
+│    │         ├── images
+│    │         ├── RData
+│    │         ├── groups.txt
+│    │         ├── tree_scatter_cluster.html
+│    │         ├── tree_scatter_label.htm
+│    │         ├── tree_scree.html
+│    │         └── tree_text.html
+│    ├── Phylogenetic_DM
+│    │    ├── XXX.1000boot.nwk
+│    │    └── XXX..dist  
+│    └── StructureByFastStructure
+│         └── XXX.K.meanQ
+├── PCAByPLINK
+│    ├── XXX.clean.eigenval
+│    └── XXX.clean.eigenval
+├── VCFstats_PruneLD 
+│    ├── XXX.TsTv.summary
+│    ├── XXX.freq
+│    ├── XXX.missing 
+│    └── XXX.summary
+├── VCFstats_Preprocess  
+│    ├── XXX.TsTv.summary
+│    ├── XXX.freq
+│    ├── XXX.missing 
+│    └── XXX.summary
+└── VCFstats_RawData
+     ├── XXX.TsTv.summary
+     ├── XXX.freq
+     ├── XXX.missing 
+     └── XXX.summary
 ```
+#### BOTH
 ```bash
-Faststructure
-└── Admixture
-└── AdmixtureIter1
-└── GatherAdmixtureResults
-└── StructureByFastStructure
-└── SummarizeAdmixture
-     ├── cv.errors.csv
-     └── optimalK.csv
-```
-```bash
-IPCAPS
-└── IPCAPs
-     └── cluster_output
-          ├── images
-          ├── RData
-          ├── groups.txt
-          ├── tree_scatter_cluster.html
-          ├── tree_scatter_label.htm
-          ├── tree_scree.html
-          └── tree_text.html
-```
-```bash
-VCFstats_PopGen
-├── cucumber_GBS.vcf.frq
-├── cucumber_GBS.vcf.lmiss
-├── cucumber_GBS.vcf.summary
-├── cucumber_GBS.fixed.vcf.clean.vcf.TsTv.summary
-├── cucumber_GBS.vcf_allele_frequency.csv
-└── cucumber_GBS.vcf_lmiss_count.csv
+results
+├── PopulationsGenetics_Analysis
+│    ├── Admixture
+│    │    ├── XXX.K.cv.errors.csv
+│    │    ├── XXX.clean.final.K.Q 
+│    │    ├── XXX.final.bed 
+│    │    ├── XXX.final.bim            
+│    │    └── XXX.final.fam 
+│    ├── AdmixtureIterX
+│    │    ├── XXX.K.cv.errors.csv
+│    │    ├── XXX.clean.final.K.Q 
+│    │    ├── XXX.final.bed 
+│    │    ├── XXX.final.bim            
+│    │    └── XXX.final.fam 
+│    ├── GatherAdmixtureResults 
+│    │    ├── XXX.K.cv.errors.csv
+│    │    └── XXX.clean.final.K.Q 
+│    ├── SummarizeAdmixture
+│    │    ├── cv.errors.csv
+│    │    └── optimalK.csv
+│    ├── IPCAPs
+│    │    └── cluster_output
+│    │         ├── images
+│    │         ├── RData
+│    │         ├── groups.txt
+│    │         ├── tree_scatter_cluster.html
+│    │         ├── tree_scatter_label.htm
+│    │         ├── tree_scree.html
+│    │         └── tree_text.html
+│    ├── Phylogenetic_DM
+│    │    ├── XXX.100boot.nwk
+│    │    └── XXX.dist  
+│    └── StructureByFastStructure
+│         └── XXX.K.meanQ
+├── GWAS_Analysis
+│    └─ GWASAnalysis
+│        ├── GAPIT.CMLM.phenotype.Df.tValue.StdErr.csv
+│        ├── GAPIT.CMLM.phenotype.GWAS.Results.csv
+│        ├── GAPIT.CMLM.phenotype.Log.csv
+│        ├── GAPIT.CMLM.phenotype.MAF.pdf
+│        ├── GAPIT.CMLM.phenotype.Manhattan.Plot.Chromosomewise.pdf
+│        ├── GAPIT.CMLM.phenotype.Manhattan.Plot.Genomewise.pdf
+│        ├── GAPIT.CMLM.phenotype.Optimum.pdf
+│        ├── GAPIT.CMLM.phenotype.phenotype_view.pdf
+│        ├── GAPIT.CMLM.phenotype.PRED.csv
+│        ├── GAPIT.CMLM.phenotype.QQ-Plot.pdf
+│        ├── GAPIT.CMLM.phenotype.ROC.csv
+│        ├── GAPIT.CMLM.phenotype.ROC.pdf
+│        ├── GAPIT.Heterozygosity.pdf
+│        ├── GAPIT.Kin.VanRaden.csv
+│        ├── GAPIT.Kin.VanRaden.pdf
+│        ├── GAPIT.Marker.Density.pdf
+│        ├── GAPIT.Marker.LD.pdf
+│        ├── GAPIT.PCA.2D.pdf
+│        ├── GAPIT.PCA.3D.pdf
+│        ├── GAPIT.PCA.pdf
+│        ├── GAPIT.PCA.eigenValue.pdf
+│        ├── GAPIT.PCA.eigenvalues.csv             
+│        └── GAPIT.PCA.loadings.csv
+├── PCAByPLINK
+│    ├── XXX.clean.eigenval
+│    └── XXX.clean.eigenval
+├── VCFstats_PruneLD 
+│    ├── XXX.TsTv.summary
+│    ├── XXX.freq
+│    ├── XXX.missing 
+│    └── XXX.summary
+├── VCFstats_Preprocess  
+│    ├── XXX.TsTv.summary
+│    ├── XXX.freq
+│    ├── XXX.missing 
+│    └── XXX.summary
+└── VCFstats_RawData
+     ├── XXX.TsTv.summary
+     ├── XXX.freq
+     ├── XXX.missing 
+     └── XXX.summary
 ```
 ### ตัวอย่าง PCA จาก GWAS Analysis
 ![ภาพ PCA](PCA.png)
