@@ -97,8 +97,8 @@ process GatherAdmixtureResults {
 
 process PCAByPLINK {
 
-  publishDir "${outputPrefixPath(params, task)}"
-  publishDir "${s3OutputPrefixPath(params, task)}"
+  publishDir "${params.output}/PCAByPLINK"
+  publishDir "${params.s3output}/PCAByPLINK"
 
   tag { key }
 
@@ -153,13 +153,13 @@ process Phylogenetic_DM {
   tuple key, file(vcf)
 
   output:
-  tuple key, file("${prefix}.1000boot.nwk"), file("${prefix}.dist")
+  tuple key, file("${prefix}.100boot.nwk"), file("${prefix}.dist")
 
   script:
   prefix = vcf.simpleName.replaceFirst(/\.vcf$/, "").replaceFirst(/\.gz$/, "")
   """
   export _JAVA_OPTIONS="-Xms20G -Xmx100G"
-  python /nbt_main/home/lattapol/tools/fastreeR/fastreeR.py VCF2TREE -i ${vcf} -o ${prefix}.1000boot.nwk --threads 16 --bootstrap 1000 --verbose
+  python /nbt_main/home/lattapol/tools/fastreeR/fastreeR.py VCF2TREE -i ${vcf} -o ${prefix}.100boot.nwk --threads 16 --bootstrap 100 --verbose
   python /nbt_main/home/lattapol/tools/fastreeR/fastreeR.py VCF2DIST -i ${vcf} -o ${prefix}.dist --threads 16 --verbose
 
   """
@@ -186,7 +186,7 @@ process Phylogenetic_ML {
   """
   vcf2phylip.py -i ${vcf} -o ${prefix}.min4.phy
 
-  iqtree2 -s ${prefix}.min4.phy -B 1000 -T Auto
+  iqtree2 -s ${prefix}.min4.phy -B 100 -T Auto
 
   """
 
